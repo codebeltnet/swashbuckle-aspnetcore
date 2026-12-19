@@ -7,6 +7,35 @@ For more details, please refer to `PackageReleaseNotes.txt` on a per assembly ba
 > [!NOTE]
 > Changelog entries prior to version 8.4.0 was migrated from previous versions of Codebelt.Extensions.Swashbuckle.AspNetCore.
 
+## [11.0.1] - 2026-12-19
+
+This is a service update that updates package dependencies, moves the documentation image build to the shared DocFX builder, makes every API example runnable, and replaces the CI pipeline with separate verification, release, and deployment workflows. The public API is unchanged.
+
+### Added
+
+- Native and Docker run actions for all 25 API examples, with the generator, manifest, and checks in `.docfx`,
+- Documentation views for .NET 11 and .NET 10, checked by `.docfx/TestDocfxImage.ps1`,
+- GitHub Actions workflows for shared verification (`verify.yml`), pull requests (`pr.yml`), prereleases (`prerelease.yml`), releases (`release.yml`), deployment (`deploy.yml`), and release assurance (`assurance.yml`), with NuGet Trusted Publishing from `vX.Y.Z` tags.
+
+### Changed
+
+- Updated `Codebelt.Bootstrapper.Web` from 5.2.3 to 6.0.0, `Codebelt.Coverlet.MTP` from 11.0.0 to 11.1.0, `Codebelt.Extensions.Asp.Versioning` from 11.0.0 to 11.0.1, `Codebelt.Extensions.Xunit.App` from 13.0.0 to 13.0.1, `Cuemon.Extensions.AspNetCore.Mvc.Formatters.Text.Json` from 11.0.0 to 11.0.1, `Microsoft.NET.Test.Sdk` from 18.12.0 to 18.13.0, `ModelContextProtocol.AspNetCore` from 2.4.0 to 2.5.0, `xunit.v3` from 4.0.3 to 4.0.4, `xunit.v3.runner.console` from 4.0.3 to 4.0.4, `xunit.runner.visualstudio` from 4.0.1 to 4.0.2, `SonarAnalyzer.CSharp` from 10.36.0.15337 to 10.38.0.16364, `Microsoft.AspNetCore.OpenApi` from 10.0.15 to 10.0.16, and `Microsoft.AspNetCore.OpenApi` from 11.0.0 to 11.0.1,
+- Moved the documentation image build to the shared `codebeltnet/docfx:2` builder,
+- Updated `service-update.yml`, `trigger-downstream.yml`, and `scorecard.yml` to the shared versions, with an assurance check before downstream dispatch,
+- Updated `.github/scripts/bump-nuget.py` to reject versions other than stable MAJOR.MINOR.PATCH,
+- SonarCloud analysis inherits the shared scanner defaults from `jobs-sonarcloud` and uses normalized coverage,
+- Updated `.github/CONTRIBUTING.md`, `AGENTS.md`, and the `README.md` badges for the new workflows, and added a Greptile badge.
+
+### Removed
+
+- The `.github/workflows/ci-pipeline.yml` workflow, replaced by the separate verification and release workflows,
+- `.docfx/Dockerfile.docfx` and `.docfx/nginx.conf`, replaced by the shared builder.
+
+### Fixed
+
+- API examples that failed at runtime because they called `AddRestfulSwagger` without `AddRestfulApiVersioning`, or set properties on an unassigned `Contact` or `License`,
+- Ten API examples that never appeared in the documentation because their identifiers did not match a member.
+
 ## [11.0.0] - 2026-11-12
 
 This is a major release that replaces .NET 9 with .NET 11 while retaining .NET 10, and updates dependencies and repository tooling.
@@ -343,6 +372,7 @@ This major release is first and foremost focused on ironing out any wrinkles tha
 - UserAgentDocumentOptions class in the Codebelt.Extensions.Swashbuckle.AspNetCore namespace that provides programmatic configuration for the UserAgentDocumentFilter class
 - XPathDocumentExtensions class in the Codebelt.Extensions.Swashbuckle.AspNetCore namespace that consist of extension methods for the XPathDocument class: AddByType, AddByAssembly, AddByFilename
 
+[11.0.1]: https://github.com/codebeltnet/swashbuckle-aspnetcore/compare/v11.0.0...v11.0.1
 [11.0.0]: https://github.com/codebeltnet/swashbuckle-aspnetcore/compare/v10.3.0...v11.0.0
 [10.3.0]: https://github.com/codebeltnet/swashbuckle-aspnetcore/compare/v10.2.6...v10.3.0
 [10.2.6]: https://github.com/codebeltnet/swashbuckle-aspnetcore/compare/v10.2.5...v10.2.6

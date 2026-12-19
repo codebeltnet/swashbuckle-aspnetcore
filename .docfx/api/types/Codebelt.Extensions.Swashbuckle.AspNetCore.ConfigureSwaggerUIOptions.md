@@ -3,49 +3,54 @@ uid: Codebelt.Extensions.Swashbuckle.AspNetCore.ConfigureSwaggerUIOptions
 example:
 - *content
 ---
-
-Automatically configure Swagger UI options through the ASP.NET Core Options pattern. When you call `AddRestfulSwagger`, a `ConfigureSwaggerUIOptions` instance is automatically registered as an `IConfigureOptions<SwaggerUIOptions>` implementation and applied by the framework. This example shows how the type is used internally: it retrieves the registered `ConfigureSwaggerUIOptions` from the service provider and demonstrates that it implements the configuration interface:
+`AddRestfulSwagger` registers `ConfigureSwaggerUIOptions` with the ASP.NET Core options pattern, so `UseSwaggerUI` needs no endpoint list. It adds one entry to the definition selector for every API version. It reads the versions from `IApiVersionDescriptionProvider`, which `AddRestfulApiVersioning` provides. The example exposes two versions of one endpoint and lists the entries that Swagger UI offers.
 
 ```csharp
 using System;
+using System.Threading.Tasks;
+using Asp.Versioning;
+using Codebelt.Extensions.Asp.Versioning;
 using Codebelt.Extensions.Swashbuckle.AspNetCore;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Swashbuckle.AspNetCore.SwaggerUI;
 
-namespace MySwaggerExample;
+namespace Examples;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main()
     {
-        var builder = WebApplication.CreateBuilder(args);
-        builder.Services.AddControllers();
-        builder.Services.AddEndpointsApiExplorer();
-
-        // Register RestfulSwagger which internally uses ConfigureSwaggerUIOptions
+        var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
+        builder.Logging.ClearProviders();
+        builder.Services.AddRestfulApiVersioning();
         builder.Services.AddRestfulSwagger();
 
-        var app = builder.Build();
+        await using var app = builder.Build();
+        var versions = app.NewApiVersionSet()
+            .HasApiVersion(new ApiVersion(1, 0))
+            .HasApiVersion(new ApiVersion(2, 0))
+            .Build();
+        app.MapGet("/products", () => "Keyboard").WithApiVersionSet(versions);
 
-        if (string.Equals(app.Environment.EnvironmentName, "Development", StringComparison.OrdinalIgnoreCase))
+        await app.StartAsync();
+        var swaggerUI = app.Services.GetRequiredService<IOptions<SwaggerUIOptions>>().Value;
+        foreach (var endpoint in swaggerUI.ConfigObject.Urls)
         {
-            app.UseSwagger();
-            app.UseSwaggerUI();
-
-            // ConfigureSwaggerUIOptions is automatically registered and applied by the framework
-            // Retrieve the configuration service to verify ConfigureSwaggerUIOptions is present
-            var configureService = app.Services.GetService(typeof(IConfigureOptions<SwaggerUIOptions>));
-            if (configureService is ConfigureSwaggerUIOptions configureUI)
-            {
-                // ConfigureSwaggerUIOptions has been registered and will be invoked by the Options system
-            }
+            Console.WriteLine($"{endpoint.Name}: {endpoint.Url}");
         }
+        await app.StopAsync();
 
-        app.MapControllers();
-        app.Run();
+        // V1: /swagger/v1/swagger.json
+        // V2: /swagger/v2/swagger.json
     }
 }
 ```
 
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="954f5a282846354425b7d06d"><a href="~/run-actions/954f5a282846354425b7d06d/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/954f5a282846354425b7d06d/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->
