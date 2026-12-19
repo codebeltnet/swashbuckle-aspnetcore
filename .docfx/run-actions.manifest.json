@@ -1,0 +1,630 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "id": "0a45163358497c588f11eb58",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.ServiceCollectionExtensions#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.ServiceCollectionExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Text.Json.Nodes;\nusing System.Threading.Tasks;\nusing Asp.Versioning;\nusing Codebelt.Extensions.Asp.Versioning;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Hosting;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Logging;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static async Task Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        builder.WebHost.UseUrls(\"http://127.0.0.1:0\");\n        builder.Logging.ClearProviders();\n        builder.Services.AddRestfulApiVersioning();\n        builder.Services.AddRestfulSwagger();\n\n        await using var app = builder.Build();\n        var versions = app.NewApiVersionSet().HasApiVersion(new ApiVersion(1, 0)).Build();\n        app.MapGet(\"/products\", () => \"Keyboard\").WithApiVersionSet(versions);\n        app.UseSwagger();\n\n        await app.StartAsync();\n        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };\n        var document = JsonNode.Parse(await client.GetStringAsync(\"/swagger/v1/swagger.json\"));\n        Console.WriteLine($\"{document[\"info\"][\"title\"]}: {string.Join(\", \", document[\"paths\"].AsObject().Select(path => path.Key))}\");\n        await app.StopAsync();\n\n        // API 1.0: /products\n    }\n}"
+      }
+    },
+    {
+      "id": "1522de922cc99546a7b0cbf1",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddFromBaseDirectory``1(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument})#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddFromBaseDirectory``1(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument})",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing System.Xml.XPath;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static void Main()\n    {\n        var path = Path.ChangeExtension(typeof(Program).Assembly.Location, \".xml\");\n        File.WriteAllText(path, \"<doc><members><member name=\\\"T:Examples.Program\\\"><summary>Runs the shop.</summary></member></members></doc>\");\n\n        var documents = new List<XPathDocument>();\n        documents.AddFromBaseDirectory<Program>();\n        Console.WriteLine(documents[0].CreateNavigator().SelectSingleNode(\"/doc/members/member/summary\"));\n\n        // Runs the shop.\n    }\n}"
+      }
+    },
+    {
+      "id": "285fb69093363b6a4a42e03b",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.IO;\nusing System.Net.Http;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static void Main()\n    {\n        var path = Path.ChangeExtension(typeof(Program).Assembly.Location, \".xml\");\n        File.WriteAllText(path, \"<doc><members><member name=\\\"T:Examples.Program\\\"><summary>Runs the shop.</summary></member></members></doc>\");\n\n        var options = new RestfulSwaggerOptions();\n        options.XmlDocumentations\n            .AddByType<Program>()\n            .AddByAssembly(typeof(Uri).Assembly)\n            .AddByFilename(\"missing.xml\");\n        Console.WriteLine($\"Beside the assembly: {options.XmlDocumentations.Count}\");\n\n        options.XmlDocumentations.Clear();\n        options.XmlDocumentations.AddFromBaseDirectory<Program>();\n        Console.WriteLine($\"Application directory: {options.XmlDocumentations.Count}\");\n\n        options.XmlDocumentations.Clear();\n        options.XmlDocumentations.AddFromReferencePacks<HttpClient>();\n        Console.WriteLine($\"Reference packs: {options.XmlDocumentations.Count}\");\n\n        // Beside the assembly: 1\n        // Application directory: 1\n        // Reference packs: 1\n    }\n}"
+      }
+    },
+    {
+      "id": "2a02b161170ebba876cd82ed",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions.AddJwtBearerSecurity(Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenOptions)#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions.AddJwtBearerSecurity(Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenOptions)",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Text.Json.Nodes;\nusing System.Threading.Tasks;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Hosting;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Logging;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static async Task Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        builder.WebHost.UseUrls(\"http://127.0.0.1:0\");\n        builder.Logging.ClearProviders();\n        builder.Services.AddEndpointsApiExplorer();\n        builder.Services.AddSwaggerGen(options => options.AddJwtBearerSecurity());\n\n        await using var app = builder.Build();\n        app.MapGet(\"/products\", () => \"Keyboard\");\n        app.UseSwagger();\n\n        await app.StartAsync();\n        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };\n        var document = JsonNode.Parse(await client.GetStringAsync(\"/swagger/v1/swagger.json\"));\n        var scheme = document[\"components\"][\"securitySchemes\"][\"Bearer\"];\n        Console.WriteLine($\"{scheme[\"type\"]} {scheme[\"scheme\"]} ({scheme[\"bearerFormat\"]})\");\n        await app.StopAsync();\n\n        // http bearer (JWT)\n    }\n}"
+      }
+    },
+    {
+      "id": "3f96ca5aea180e33da9659b3",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddByType(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.Type)#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddByType(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.Type)",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing System.Xml.XPath;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static void Main()\n    {\n        var path = Path.ChangeExtension(typeof(Program).Assembly.Location, \".xml\");\n        File.WriteAllText(path, \"<doc><members><member name=\\\"T:Examples.Program\\\"><summary>Runs the shop.</summary></member></members></doc>\");\n\n        var documents = new List<XPathDocument>();\n        documents.AddByType(typeof(Program));\n        Console.WriteLine(documents[0].CreateNavigator().SelectSingleNode(\"/doc/members/member/summary\"));\n\n        // Runs the shop.\n    }\n}"
+      }
+    },
+    {
+      "id": "587a725ac852e037a5f87296",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions.AddBasicAuthenticationSecurity(Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenOptions)#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions.AddBasicAuthenticationSecurity(Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenOptions)",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Text.Json.Nodes;\nusing System.Threading.Tasks;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Hosting;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Logging;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static async Task Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        builder.WebHost.UseUrls(\"http://127.0.0.1:0\");\n        builder.Logging.ClearProviders();\n        builder.Services.AddEndpointsApiExplorer();\n        builder.Services.AddSwaggerGen(options => options.AddBasicAuthenticationSecurity());\n\n        await using var app = builder.Build();\n        app.MapGet(\"/products\", () => \"Keyboard\");\n        app.UseSwagger();\n\n        await app.StartAsync();\n        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };\n        var document = JsonNode.Parse(await client.GetStringAsync(\"/swagger/v1/swagger.json\"));\n        var scheme = document[\"components\"][\"securitySchemes\"][\"Basic\"];\n        Console.WriteLine($\"{scheme[\"type\"]} {scheme[\"scheme\"]}\");\n        await app.StopAsync();\n\n        // http basic\n    }\n}"
+      }
+    },
+    {
+      "id": "59a2abbe845398f7fb240673",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions.AddUserAgent(Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenOptions,System.Action{Codebelt.Extensions.Swashbuckle.AspNetCore.UserAgentDocumentOptions})#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions.AddUserAgent(Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenOptions,System.Action{Codebelt.Extensions.Swashbuckle.AspNetCore.UserAgentDocumentOptions})",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Text.Json.Nodes;\nusing System.Threading.Tasks;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Hosting;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Logging;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static async Task Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        builder.WebHost.UseUrls(\"http://127.0.0.1:0\");\n        builder.Logging.ClearProviders();\n        builder.Services.AddEndpointsApiExplorer();\n        builder.Services.AddSwaggerGen(options => options.AddUserAgent(userAgent => userAgent.Required = true));\n\n        await using var app = builder.Build();\n        app.MapGet(\"/products\", () => \"Keyboard\");\n        app.UseSwagger();\n\n        await app.StartAsync();\n        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };\n        var document = JsonNode.Parse(await client.GetStringAsync(\"/swagger/v1/swagger.json\"));\n        var userAgent = document[\"components\"][\"parameters\"][\"User-Agent\"];\n        Console.WriteLine($\"{userAgent[\"name\"]} ({userAgent[\"in\"]}): {userAgent[\"description\"]}\");\n        Console.WriteLine($\"Required: {userAgent[\"required\"]?.GetValue<bool>() ?? false}\");\n        await app.StopAsync();\n\n        // User-Agent (header): The identifier of the calling client.\n        // Required: True\n    }\n}"
+      }
+    },
+    {
+      "id": "62752dd001f4b7bba8c3eb8f",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddFromBaseDirectory(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.Type)#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddFromBaseDirectory(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.Type)",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing System.Xml.XPath;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static void Main()\n    {\n        var path = Path.ChangeExtension(typeof(Program).Assembly.Location, \".xml\");\n        File.WriteAllText(path, \"<doc><members><member name=\\\"T:Examples.Program\\\"><summary>Runs the shop.</summary></member></members></doc>\");\n\n        var documents = new List<XPathDocument>();\n        documents.AddFromBaseDirectory(typeof(Program));\n        Console.WriteLine(documents[0].CreateNavigator().SelectSingleNode(\"/doc/members/member/summary\"));\n\n        // Runs the shop.\n    }\n}"
+      }
+    },
+    {
+      "id": "7610f831755c51e7ba6ea48c",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions.AddXApiKeySecurity(Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenOptions)#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions.AddXApiKeySecurity(Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenOptions)",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Text.Json.Nodes;\nusing System.Threading.Tasks;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Hosting;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Logging;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static async Task Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        builder.WebHost.UseUrls(\"http://127.0.0.1:0\");\n        builder.Logging.ClearProviders();\n        builder.Services.AddEndpointsApiExplorer();\n        builder.Services.AddSwaggerGen(options => options.AddXApiKeySecurity());\n\n        await using var app = builder.Build();\n        app.MapGet(\"/products\", () => \"Keyboard\");\n        app.UseSwagger();\n\n        await app.StartAsync();\n        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };\n        var document = JsonNode.Parse(await client.GetStringAsync(\"/swagger/v1/swagger.json\"));\n        var scheme = document[\"components\"][\"securitySchemes\"][\"X-Api-Key\"];\n        Console.WriteLine($\"{scheme[\"type\"]} in {scheme[\"in\"]}: {scheme[\"name\"]}\");\n        await app.StopAsync();\n\n        // apiKey in header: X-Api-Key\n    }\n}"
+      }
+    },
+    {
+      "id": "7d74f914879f497ca37c89dd",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol.McpDocumentFilter#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol.McpDocumentFilter",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Text.Json.Nodes;\nusing System.Threading.Tasks;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Hosting;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Logging;\nusing ModelContextProtocol.AspNetCore;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static async Task Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        builder.WebHost.UseUrls(\"http://127.0.0.1:0\");\n        builder.Logging.ClearProviders();\n        builder.Services.AddEndpointsApiExplorer();\n        builder.Services.AddSwaggerGen(options =>\n        {\n            options.AddDocumentFilterInstance(new McpDocumentFilter(new McpDocumentOptions\n            {\n                Pattern = \"/api/mcp\",\n                SessionMode = HttpServerSessionMode.Stateful,\n                Version = \"2025-11-25\"\n            }));\n        });\n\n        await using var app = builder.Build();\n        app.UseSwagger();\n\n        await app.StartAsync();\n        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };\n        var document = JsonNode.Parse(await client.GetStringAsync(\"/swagger/v1/swagger.json\"));\n        foreach (var path in document[\"paths\"].AsObject())\n        {\n            Console.WriteLine($\"{path.Key}: {string.Join(\", \", path.Value.AsObject().Select(operation => operation.Key).Where(key => key is \"get\" or \"post\" or \"delete\").Order())}\");\n        }\n        await app.StopAsync();\n\n        // /api/mcp: delete, get, post\n    }\n}"
+      }
+    },
+    {
+      "id": "7d7bc99dfac0294c9c952b04",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.RestfulSwaggerOptions#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.RestfulSwaggerOptions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Text.Json.Nodes;\nusing System.Threading.Tasks;\nusing Asp.Versioning;\nusing Codebelt.Extensions.Asp.Versioning;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Hosting;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Logging;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static async Task Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        builder.WebHost.UseUrls(\"http://127.0.0.1:0\");\n        builder.Logging.ClearProviders();\n        builder.Services.AddRestfulApiVersioning();\n        builder.Services.AddRestfulSwagger(options =>\n        {\n            options.OpenApiInfo.Title = \"Product API\";\n            options.Settings.CustomOperationIds(description => $\"{description.HttpMethod}-{description.RelativePath}\");\n        });\n\n        await using var app = builder.Build();\n        var versions = app.NewApiVersionSet().HasApiVersion(new ApiVersion(1, 0)).Build();\n        app.MapGet(\"/products\", () => \"Keyboard\").WithApiVersionSet(versions);\n        app.UseSwagger();\n\n        await app.StartAsync();\n        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };\n        var document = JsonNode.Parse(await client.GetStringAsync(\"/swagger/v1/swagger.json\"));\n        Console.WriteLine($\"Title: {document[\"info\"][\"title\"]}\");\n        Console.WriteLine($\"Operation: {document[\"paths\"][\"/products\"][\"get\"][\"operationId\"]}\");\n        await app.StopAsync();\n\n        // Title: Product API\n        // Operation: GET-products\n    }\n}"
+      }
+    },
+    {
+      "id": "85c8b36b10d220d3f8ecde01",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddFromReferencePacks``1(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument})#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddFromReferencePacks``1(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument})",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Collections.Generic;\nusing System.Net.Http;\nusing System.Xml.XPath;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static void Main()\n    {\n        var documents = new List<XPathDocument>();\n        documents.AddFromReferencePacks<HttpClient>();\n        foreach (var document in documents)\n        {\n            Console.WriteLine(document.CreateNavigator().SelectSingleNode(\"/doc/assembly/name\"));\n        }\n\n        // System.Net.Http\n    }\n}"
+      }
+    },
+    {
+      "id": "8835e421907ba7d8fba89059",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.ServiceCollectionExtensions.AddRestfulSwagger(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Codebelt.Extensions.Swashbuckle.AspNetCore.RestfulSwaggerOptions})#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.ServiceCollectionExtensions.AddRestfulSwagger(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Codebelt.Extensions.Swashbuckle.AspNetCore.RestfulSwaggerOptions})",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Text.Json.Nodes;\nusing System.Threading.Tasks;\nusing Asp.Versioning;\nusing Codebelt.Extensions.Asp.Versioning;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Hosting;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Logging;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static async Task Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        builder.WebHost.UseUrls(\"http://127.0.0.1:0\");\n        builder.Logging.ClearProviders();\n        builder.Services.AddRestfulApiVersioning();\n        builder.Services.AddRestfulSwagger(options =>\n        {\n            options.OpenApiInfo.Title = \"Product API\";\n            options.OpenApiInfo.Description = \"API for managing product inventory\";\n            options.Settings.AddXApiKeySecurity();\n        });\n\n        await using var app = builder.Build();\n        var versions = app.NewApiVersionSet().HasApiVersion(new ApiVersion(1, 0)).Build();\n        app.MapGet(\"/products\", () => \"Keyboard\").WithApiVersionSet(versions);\n        app.UseSwagger();\n\n        await app.StartAsync();\n        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };\n        var document = JsonNode.Parse(await client.GetStringAsync(\"/swagger/v1/swagger.json\"));\n        Console.WriteLine($\"{document[\"info\"][\"title\"]}: {document[\"info\"][\"description\"]}\");\n        Console.WriteLine($\"Security: {string.Join(\", \", document[\"components\"][\"securitySchemes\"].AsObject().Select(scheme => scheme.Key))}\");\n        await app.StopAsync();\n\n        // Product API: API for managing product inventory\n        // Security: X-Api-Key\n    }\n}"
+      }
+    },
+    {
+      "id": "8fa0cc1ae423cca7096c8c3d",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddFromReferencePacks(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.Type)#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddFromReferencePacks(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.Type)",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Collections.Generic;\nusing System.Net.Http;\nusing System.Xml.XPath;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static void Main()\n    {\n        var documents = new List<XPathDocument>();\n        documents.AddFromReferencePacks(typeof(HttpClient));\n        foreach (var document in documents)\n        {\n            Console.WriteLine(document.CreateNavigator().SelectSingleNode(\"/doc/assembly/name\"));\n        }\n\n        // System.Net.Http\n    }\n}"
+      }
+    },
+    {
+      "id": "954f5a282846354425b7d06d",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.ConfigureSwaggerUIOptions#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.ConfigureSwaggerUIOptions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Threading.Tasks;\nusing Asp.Versioning;\nusing Codebelt.Extensions.Asp.Versioning;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Hosting;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Logging;\nusing Microsoft.Extensions.Options;\nusing Swashbuckle.AspNetCore.SwaggerUI;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static async Task Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        builder.WebHost.UseUrls(\"http://127.0.0.1:0\");\n        builder.Logging.ClearProviders();\n        builder.Services.AddRestfulApiVersioning();\n        builder.Services.AddRestfulSwagger();\n\n        await using var app = builder.Build();\n        var versions = app.NewApiVersionSet()\n            .HasApiVersion(new ApiVersion(1, 0))\n            .HasApiVersion(new ApiVersion(2, 0))\n            .Build();\n        app.MapGet(\"/products\", () => \"Keyboard\").WithApiVersionSet(versions);\n\n        await app.StartAsync();\n        var swaggerUI = app.Services.GetRequiredService<IOptions<SwaggerUIOptions>>().Value;\n        foreach (var endpoint in swaggerUI.ConfigObject.Urls)\n        {\n            Console.WriteLine($\"{endpoint.Name}: {endpoint.Url}\");\n        }\n        await app.StopAsync();\n\n        // V1: /swagger/v1/swagger.json\n        // V2: /swagger/v2/swagger.json\n    }\n}"
+      }
+    },
+    {
+      "id": "977e48ffcda6fd7e8d7703d3",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.OpenApiInfoOptions#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.OpenApiInfoOptions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Text.Json.Nodes;\nusing System.Threading.Tasks;\nusing Asp.Versioning;\nusing Codebelt.Extensions.Asp.Versioning;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Hosting;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Logging;\nusing Microsoft.OpenApi;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static async Task Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        builder.WebHost.UseUrls(\"http://127.0.0.1:0\");\n        builder.Logging.ClearProviders();\n        builder.Services.AddRestfulApiVersioning();\n        builder.Services.AddRestfulSwagger(options =>\n        {\n            options.OpenApiInfo = new OpenApiInfoOptions\n            {\n                Title = \"Product API\",\n                Description = \"API for managing product inventory\",\n                Contact = new OpenApiContact { Name = \"API Support\" },\n                License = new OpenApiLicense { Name = \"MIT\" }\n            };\n        });\n\n        await using var app = builder.Build();\n        var versions = app.NewApiVersionSet().HasApiVersion(new ApiVersion(1, 0)).Build();\n        app.MapGet(\"/products\", () => \"Keyboard\").WithApiVersionSet(versions);\n        app.UseSwagger();\n\n        await app.StartAsync();\n        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };\n        var document = JsonNode.Parse(await client.GetStringAsync(\"/swagger/v1/swagger.json\"));\n        var info = document[\"info\"];\n        Console.WriteLine($\"{info[\"title\"]} {info[\"version\"]}: {info[\"description\"]}\");\n        Console.WriteLine($\"Contact: {info[\"contact\"][\"name\"]}, license: {info[\"license\"][\"name\"]}\");\n        await app.StopAsync();\n\n        // Product API 1.0: API for managing product inventory\n        // Contact: API Support, license: MIT\n    }\n}"
+      }
+    },
+    {
+      "id": "ab5287eeb410bfb6a0f0fa2e",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Text.Json.Nodes;\nusing System.Threading.Tasks;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Hosting;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Logging;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static async Task Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        builder.WebHost.UseUrls(\"http://127.0.0.1:0\");\n        builder.Logging.ClearProviders();\n        builder.Services.AddEndpointsApiExplorer();\n        builder.Services.AddSwaggerGen(options =>\n        {\n            options.AddXApiKeySecurity();\n            options.AddJwtBearerSecurity();\n            options.AddBasicAuthenticationSecurity();\n            options.AddUserAgent();\n        });\n\n        await using var app = builder.Build();\n        app.MapGet(\"/products\", () => \"Keyboard\");\n        app.UseSwagger();\n\n        await app.StartAsync();\n        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };\n        var document = JsonNode.Parse(await client.GetStringAsync(\"/swagger/v1/swagger.json\"));\n        var components = document[\"components\"];\n        Console.WriteLine($\"Security: {string.Join(\", \", components[\"securitySchemes\"].AsObject().Select(scheme => scheme.Key).Order(StringComparer.Ordinal))}\");\n        Console.WriteLine($\"Headers: {string.Join(\", \", components[\"parameters\"].AsObject().Select(parameter => parameter.Key))}\");\n        await app.StopAsync();\n\n        // Security: Basic, Bearer, X-Api-Key\n        // Headers: User-Agent\n    }\n}"
+      }
+    },
+    {
+      "id": "c5000fd14640948de4d8f4c5",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.UserAgentDocumentOptions#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.UserAgentDocumentOptions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Text.Json.Nodes;\nusing System.Threading.Tasks;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Hosting;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Logging;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static async Task Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        builder.WebHost.UseUrls(\"http://127.0.0.1:0\");\n        builder.Logging.ClearProviders();\n        builder.Services.AddEndpointsApiExplorer();\n        builder.Services.AddSwaggerGen(options => options.AddUserAgent((UserAgentDocumentOptions userAgent) =>\n        {\n            userAgent.Required = true;\n            userAgent.Description = \"Name and version of the client application\";\n            userAgent.Example = \"InventoryApp/2.1\";\n        }));\n\n        await using var app = builder.Build();\n        app.MapGet(\"/products\", () => \"Keyboard\");\n        app.UseSwagger();\n\n        await app.StartAsync();\n        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };\n        var document = JsonNode.Parse(await client.GetStringAsync(\"/swagger/v1/swagger.json\"));\n        var userAgent = document[\"components\"][\"parameters\"][\"User-Agent\"];\n        Console.WriteLine($\"{userAgent[\"name\"]} ({userAgent[\"in\"]}): {userAgent[\"description\"]}\");\n        Console.WriteLine($\"Required: {userAgent[\"required\"]?.GetValue<bool>() ?? false}\");\n        Console.WriteLine($\"Example: {userAgent[\"example\"]}\");\n        await app.StopAsync();\n\n        // User-Agent (header): Name and version of the client application\n        // Required: True\n        // Example: InventoryApp/2.1\n    }\n}"
+      }
+    },
+    {
+      "id": "c927a97e57194f9fd27dff6b",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddByFilename(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.String)#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddByFilename(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.String)",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing System.Xml.XPath;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static void Main()\n    {\n        var path = Path.Combine(AppContext.BaseDirectory, \"shop-comments.xml\");\n        File.WriteAllText(path, \"<doc><members><member name=\\\"T:Shop.Product\\\"><summary>A product for sale.</summary></member></members></doc>\");\n\n        var documents = new List<XPathDocument>();\n        documents.AddByFilename(path);\n        Console.WriteLine(documents[0].CreateNavigator().SelectSingleNode(\"/doc/members/member/summary\"));\n\n        // A product for sale.\n    }\n}"
+      }
+    },
+    {
+      "id": "d42576af103644f8fbd6ff42",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddByAssembly(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.Reflection.Assembly)#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddByAssembly(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.Reflection.Assembly)",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing System.Xml.XPath;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static void Main()\n    {\n        var path = Path.ChangeExtension(typeof(Program).Assembly.Location, \".xml\");\n        File.WriteAllText(path, \"<doc><members><member name=\\\"T:Examples.Program\\\"><summary>Runs the shop.</summary></member></members></doc>\");\n\n        var documents = new List<XPathDocument>();\n        documents.AddByAssembly(typeof(Program).Assembly);\n        Console.WriteLine(documents[0].CreateNavigator().SelectSingleNode(\"/doc/members/member/summary\"));\n\n        // Runs the shop.\n    }\n}"
+      }
+    },
+    {
+      "id": "ddf9abd8fba51d449fc940cc",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.UserAgentDocumentFilter#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.UserAgentDocumentFilter",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Text.Json.Nodes;\nusing System.Threading.Tasks;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Hosting;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Logging;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static async Task Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        builder.WebHost.UseUrls(\"http://127.0.0.1:0\");\n        builder.Logging.ClearProviders();\n        builder.Services.AddEndpointsApiExplorer();\n        builder.Services.AddSwaggerGen(options =>\n        {\n            options.DocumentFilter<UserAgentDocumentFilter>(new UserAgentDocumentOptions { Required = true });\n        });\n\n        await using var app = builder.Build();\n        app.MapGet(\"/products\", () => \"Keyboard\");\n        app.UseSwagger();\n\n        await app.StartAsync();\n        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };\n        var document = JsonNode.Parse(await client.GetStringAsync(\"/swagger/v1/swagger.json\"));\n        var parameter = document[\"paths\"][\"/products\"][\"get\"][\"parameters\"][0];\n        Console.WriteLine($\"GET /products: {parameter[\"$ref\"]}\");\n        await app.StopAsync();\n\n        // GET /products: #/components/parameters/User-Agent\n    }\n}"
+      }
+    },
+    {
+      "id": "de09a2a55aaf6b74b780491f",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.ConfigureSwaggerGenOptions#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.ConfigureSwaggerGenOptions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Threading.Tasks;\nusing Asp.Versioning;\nusing Codebelt.Extensions.Asp.Versioning;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Hosting;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Logging;\nusing Microsoft.Extensions.Options;\nusing Swashbuckle.AspNetCore.SwaggerGen;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static async Task Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        builder.WebHost.UseUrls(\"http://127.0.0.1:0\");\n        builder.Logging.ClearProviders();\n        builder.Services.AddRestfulApiVersioning();\n        builder.Services.AddRestfulSwagger(options => options.OpenApiInfo.Title = \"Product API\");\n\n        await using var app = builder.Build();\n        var versions = app.NewApiVersionSet()\n            .HasApiVersion(new ApiVersion(1, 0))\n            .HasApiVersion(new ApiVersion(2, 0))\n            .Build();\n        app.MapGet(\"/products\", () => \"Keyboard\").WithApiVersionSet(versions);\n\n        await app.StartAsync();\n        var swagger = app.Services.GetRequiredService<IOptions<SwaggerGenOptions>>().Value;\n        foreach (var document in swagger.SwaggerGeneratorOptions.SwaggerDocs)\n        {\n            Console.WriteLine($\"{document.Key}: {document.Value.Title} {document.Value.Version}\");\n        }\n        await app.StopAsync();\n\n        // v1: Product API 1.0\n        // v2: Product API 2.0\n    }\n}"
+      }
+    },
+    {
+      "id": "eb5ebb49f5e068d8b2b3d777",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddByType``1(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument})#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddByType``1(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument})",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing System.Xml.XPath;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static void Main()\n    {\n        var path = Path.ChangeExtension(typeof(Program).Assembly.Location, \".xml\");\n        File.WriteAllText(path, \"<doc><members><member name=\\\"T:Examples.Program\\\"><summary>Runs the shop.</summary></member></members></doc>\");\n\n        var documents = new List<XPathDocument>();\n        documents.AddByType<Program>();\n        Console.WriteLine(documents[0].CreateNavigator().SelectSingleNode(\"/doc/members/member/summary\"));\n\n        // Runs the shop.\n    }\n}"
+      }
+    },
+    {
+      "id": "f0f3e5e07bec101a0609d0be",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol.McpDocumentOptions#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol.McpDocumentOptions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Text.Json.Nodes;\nusing System.Threading.Tasks;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Hosting;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Logging;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static async Task Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        builder.WebHost.UseUrls(\"http://127.0.0.1:0\");\n        builder.Logging.ClearProviders();\n        builder.Services.AddEndpointsApiExplorer();\n        builder.Services.AddSwaggerGen(options => options.AddMcpServer((McpDocumentOptions mcp) =>\n        {\n            mcp.Pattern = \"/api/mcp\";\n            mcp.TagName = \"AI Tools\";\n            mcp.IncludeTools = false;\n            mcp.Version = \"2025-11-25\";\n        }));\n\n        await using var app = builder.Build();\n        app.UseSwagger();\n\n        await app.StartAsync();\n        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };\n        var document = JsonNode.Parse(await client.GetStringAsync(\"/swagger/v1/swagger.json\"));\n        foreach (var path in document[\"paths\"].AsObject())\n        {\n            Console.WriteLine($\"{path.Key}: {string.Join(\", \", path.Value.AsObject().Select(operation => operation.Key).Where(key => key is \"get\" or \"post\" or \"delete\").Order())}\");\n        }\n        Console.WriteLine($\"Tag: {document[\"paths\"][\"/api/mcp\"][\"post\"][\"tags\"][0]}\");\n        await app.StopAsync();\n\n        // /api/mcp: post\n        // Tag: AI Tools\n    }\n}"
+      }
+    },
+    {
+      "id": "fc02c9dc7dd6c88145852b3b",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol.SwaggerGenOptionsExtensions#1",
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol.SwaggerGenOptionsExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Linq;\nusing System.Net.Http;\nusing System.Text.Json.Nodes;\nusing System.Threading.Tasks;\nusing Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Hosting;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Logging;\nusing Microsoft.OpenApi;\nusing ModelContextProtocol.AspNetCore;\n\nnamespace Examples;\n\npublic class Program\n{\n    public static async Task Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        builder.WebHost.UseUrls(\"http://127.0.0.1:0\");\n        builder.Logging.ClearProviders();\n        builder.Services.AddEndpointsApiExplorer();\n        builder.Services.AddSwaggerGen(options =>\n        {\n            options.SwaggerDoc(\"legacy-mcp\", new OpenApiInfo { Title = \"Legacy MCP\", Version = \"2025-11-25\" });\n            options.SwaggerDoc(\"modern-mcp\", new OpenApiInfo { Title = \"Modern MCP\", Version = \"2026-07-28\" });\n\n            options.AddMcpServer(\"legacy-mcp\", mcp =>\n            {\n                mcp.Version = \"2025-11-25\";\n                mcp.SessionMode = HttpServerSessionMode.Stateful;\n            });\n            options.AddMcpServer(\"modern-mcp\", mcp => mcp.Version = \"2026-07-28\");\n        });\n\n        await using var app = builder.Build();\n        app.UseSwagger();\n\n        await app.StartAsync();\n        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };\n        foreach (var name in new[] { \"legacy-mcp\", \"modern-mcp\" })\n        {\n            var document = JsonNode.Parse(await client.GetStringAsync($\"/swagger/{name}/swagger.json\"));\n            var operations = document[\"paths\"][\"/mcp\"].AsObject().Select(operation => operation.Key).Where(key => key is \"get\" or \"post\" or \"delete\").Order();\n            Console.WriteLine($\"{document[\"info\"][\"title\"]}: {string.Join(\", \", operations)}\");\n        }\n        await app.StopAsync();\n\n        // Legacy MCP: delete, get, post\n        // Modern MCP: post\n    }\n}"
+      }
+    }
+  ]
+}

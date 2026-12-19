@@ -3,48 +3,60 @@ uid: Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol.McpDocument
 example:
 - *content
 ---
-Use `McpDocumentOptions` to customize how the MCP filter documents your server in the OpenAPI specification. Instantiate and configure options, then pass them to the filter or use with the convenience extension method.
+Use `McpDocumentOptions` to make the documented contract match the MCP server you map. The example moves the endpoint, names its tag and selects an earlier MCP revision. It keeps the default stateless session mode, so only `POST` is documented.
 
 ```csharp
+using System;
+using System.Linq;
+using System.Net.Http;
+using System.Text.Json.Nodes;
+using System.Threading.Tasks;
 using Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
-using ModelContextProtocol.AspNetCore;
-using Swashbuckle.AspNetCore.SwaggerGen;
+using Microsoft.Extensions.Logging;
 
-namespace YourApp.Configuration;
+namespace Examples;
 
-/// <summary>
-/// Example showing how to configure McpDocumentOptions.
-/// </summary>
-public class McpDocumentOptionsExample
+public class Program
 {
-    public void ConfigureSwagger(IServiceCollection services)
+    public static async Task Main()
     {
-        services.AddSwaggerGen(options =>
+        var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
+        builder.Logging.ClearProviders();
+        builder.Services.AddEndpointsApiExplorer();
+        builder.Services.AddSwaggerGen(options => options.AddMcpServer((McpDocumentOptions mcp) =>
         {
-            // Create and customize McpDocumentOptions directly
-            var mcpOptions = new McpDocumentOptions
-            {
-                Pattern = "/api/mcp",
-                TagName = "Machine Intelligence",
-                IncludeTools = true,
-                SessionMode = HttpServerSessionMode.Stateful,
-                EnableLegacySse = true,
-                Version = "2025-11-25"
-            };
+            mcp.Pattern = "/api/mcp";
+            mcp.TagName = "AI Tools";
+            mcp.IncludeTools = false;
+            mcp.Version = "2025-11-25";
+        }));
 
-            // Register the filter with custom options
-            options.DocumentFilterDescriptors.Add(
-                new FilterDescriptor
-                {
-                    Type = typeof(McpDocumentFilter),
-                    Arguments = new object[] { mcpOptions }
-                }
-            );
-        });
+        await using var app = builder.Build();
+        app.UseSwagger();
+
+        await app.StartAsync();
+        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        var document = JsonNode.Parse(await client.GetStringAsync("/swagger/v1/swagger.json"));
+        foreach (var path in document["paths"].AsObject())
+        {
+            Console.WriteLine($"{path.Key}: {string.Join(", ", path.Value.AsObject().Select(operation => operation.Key).Where(key => key is "get" or "post" or "delete").Order())}");
+        }
+        Console.WriteLine($"Tag: {document["paths"]["/api/mcp"]["post"]["tags"][0]}");
+        await app.StopAsync();
+
+        // /api/mcp: post
+        // Tag: AI Tools
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="f0f3e5e07bec101a0609d0be"><a href="~/run-actions/f0f3e5e07bec101a0609d0be/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/f0f3e5e07bec101a0609d0be/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->
 
 Each property of `McpDocumentOptions` controls how MCP endpoints appear in the OpenAPI document:
 - **Pattern:** The HTTP route for MCP requests (default: `/mcp`).
@@ -55,4 +67,3 @@ Each property of `McpDocumentOptions` controls how MCP endpoints appear in the O
 - **EnableLegacySse:** Includes legacy HTTP+SSE transport endpoints alongside a Streamable HTTP revision (default: `false`). The 2024-11-05 selection documents the legacy `/sse` and `/message` endpoints as its primary transport.
 
 Call `ValidateOptions` to verify the configured options. It throws `InvalidOperationException` when `Version` is blank or is not one of the five supported MCP specification revisions.
-

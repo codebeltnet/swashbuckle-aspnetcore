@@ -3,140 +3,110 @@ uid: Codebelt.Extensions.Swashbuckle.AspNetCore.ServiceCollectionExtensions
 example:
 - *content
 ---
-
-Register comprehensive Swagger documentation for a RESTful API. This extension method is the entry point to add OpenAPI services to the dependency injection container. Call it during application startup in `Program.cs` to enable both Swagger generation and Swagger UI. The example shows the basic setup with metadata configuration and XML documentation loading:
+Call `AddRestfulSwagger` after `AddRestfulApiVersioning` to register Swagger generation and Swagger UI for a versioned RESTful API. Versioning is required because both registrations create one document per API version. The example registers both services with default settings, so the title falls back to the API version.
 
 ```csharp
 using System;
+using System.Linq;
+using System.Net.Http;
+using System.Text.Json.Nodes;
+using System.Threading.Tasks;
+using Asp.Versioning;
+using Codebelt.Extensions.Asp.Versioning;
 using Codebelt.Extensions.Swashbuckle.AspNetCore;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
-namespace MySwaggerExample;
+namespace Examples;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main()
     {
-        var builder = WebApplication.CreateBuilder(args);
+        var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
+        builder.Logging.ClearProviders();
+        builder.Services.AddRestfulApiVersioning();
+        builder.Services.AddRestfulSwagger();
 
-        builder.Services.AddControllers();
-        builder.Services.AddEndpointsApiExplorer();
+        await using var app = builder.Build();
+        var versions = app.NewApiVersionSet().HasApiVersion(new ApiVersion(1, 0)).Build();
+        app.MapGet("/products", () => "Keyboard").WithApiVersionSet(versions);
+        app.UseSwagger();
 
-        // Use ServiceCollectionExtensions.AddRestfulSwagger to configure Swagger
-        builder.Services.AddRestfulSwagger(options =>
-        {
-            options.OpenApiInfo.Title = "My API";
-            options.OpenApiInfo.Description = "API with comprehensive documentation";
-            options.XmlDocumentations.AddByType<Program>();
-        });
+        await app.StartAsync();
+        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        var document = JsonNode.Parse(await client.GetStringAsync("/swagger/v1/swagger.json"));
+        Console.WriteLine($"{document["info"]["title"]}: {string.Join(", ", document["paths"].AsObject().Select(path => path.Key))}");
+        await app.StopAsync();
 
-        var app = builder.Build();
-
-        if (string.Equals(app.Environment.EnvironmentName, "Development", StringComparison.OrdinalIgnoreCase))
-        {
-            app.UseSwagger();
-            app.UseSwaggerUI();
-        }
-
-        app.MapControllers();
-        app.Run();
+        // API 1.0: /products
     }
 }
 ```
 
----
-uid: Codebelt.Extensions.Swashbuckle.AspNetCore.ServiceCollectionExtensions.AddRestfulSwagger(Microsoft.Extensions.DependencyInjection.IServiceCollection)
-example:
-- *content
----
-
-Configure both Swagger generation and UI options for a RESTful API using default settings. Call this parameterless overload when no custom configuration is needed, and the extension method will automatically set up both SwaggerGen and SwaggerUI with sensible RESTful API defaults. The example demonstrates a minimal setup that enables all-of schema extensions:
-
-```csharp
-using System;
-using Codebelt.Extensions.Swashbuckle.AspNetCore;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.Extensions.DependencyInjection;
-
-namespace MySwaggerExample;
-
-public class Program
-{
-    public static void Main(string[] args)
-    {
-        var builder = WebApplication.CreateBuilder(args);
-
-        builder.Services.AddControllers();
-        builder.Services.AddEndpointsApiExplorer();
-
-        builder.Services.AddRestfulSwagger(options =>
-        {
-            options.Settings.UseAllOfToExtendReferenceSchemas();
-            options.XmlDocumentations.AddByType<Program>();
-        });
-
-        var app = builder.Build();
-
-        if (string.Equals(app.Environment.EnvironmentName, "Development", StringComparison.OrdinalIgnoreCase))
-        {
-            app.UseSwagger();
-            app.UseSwaggerUI();
-        }
-
-        app.UseHttpsRedirection();
-        app.UseAuthorization();
-        app.MapControllers();
-
-        app.Run();
-    }
-}
-```
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="0a45163358497c588f11eb58"><a href="~/run-actions/0a45163358497c588f11eb58/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/0a45163358497c588f11eb58/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->
 
 ---
 uid: Codebelt.Extensions.Swashbuckle.AspNetCore.ServiceCollectionExtensions.AddRestfulSwagger(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Codebelt.Extensions.Swashbuckle.AspNetCore.RestfulSwaggerOptions})
 example:
 - *content
 ---
-
-Configure Swagger with custom settings through the `RestfulSwaggerOptions` parameter. This overload accepts a setup action where you can customize API metadata, enable XML documentation loading, and configure advanced SwaggerGen behavior. The example shows how to set document title and version, enable controller XML comments, add API-wide documentation, and use the all-of schema extension for better reference-type composition:
+Pass a setup delegate to set the document metadata and to change the generation settings. The example sets the title and description and adds API key security through `Settings`.
 
 ```csharp
 using System;
+using System.Linq;
+using System.Net.Http;
+using System.Text.Json.Nodes;
+using System.Threading.Tasks;
+using Asp.Versioning;
+using Codebelt.Extensions.Asp.Versioning;
 using Codebelt.Extensions.Swashbuckle.AspNetCore;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
-namespace MySwaggerExample;
+namespace Examples;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main()
     {
-        var builder = WebApplication.CreateBuilder(args);
-
-        builder.Services.AddControllers();
-        builder.Services.AddEndpointsApiExplorer();
-
+        var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
+        builder.Logging.ClearProviders();
+        builder.Services.AddRestfulApiVersioning();
         builder.Services.AddRestfulSwagger(options =>
         {
-            options.OpenApiInfo.Title = "Custom API";
-            options.OpenApiInfo.Description = "Customized API documentation";
-            options.IncludeControllerXmlComments = true;
-            options.XmlDocumentations.AddByType<Program>();
-            options.Settings.UseAllOfToExtendReferenceSchemas();
+            options.OpenApiInfo.Title = "Product API";
+            options.OpenApiInfo.Description = "API for managing product inventory";
+            options.Settings.AddXApiKeySecurity();
         });
 
-        var app = builder.Build();
+        await using var app = builder.Build();
+        var versions = app.NewApiVersionSet().HasApiVersion(new ApiVersion(1, 0)).Build();
+        app.MapGet("/products", () => "Keyboard").WithApiVersionSet(versions);
+        app.UseSwagger();
 
-        if (string.Equals(app.Environment.EnvironmentName, "Development", StringComparison.OrdinalIgnoreCase))
-        {
-            app.UseSwagger();
-            app.UseSwaggerUI();
-        }
+        await app.StartAsync();
+        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        var document = JsonNode.Parse(await client.GetStringAsync("/swagger/v1/swagger.json"));
+        Console.WriteLine($"{document["info"]["title"]}: {document["info"]["description"]}");
+        Console.WriteLine($"Security: {string.Join(", ", document["components"]["securitySchemes"].AsObject().Select(scheme => scheme.Key))}");
+        await app.StopAsync();
 
-        app.MapControllers();
-        app.Run();
+        // Product API: API for managing product inventory
+        // Security: X-Api-Key
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="8835e421907ba7d8fba89059"><a href="~/run-actions/8835e421907ba7d8fba89059/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/8835e421907ba7d8fba89059/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->

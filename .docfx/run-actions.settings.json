@@ -1,0 +1,479 @@
+{
+  "examples": [
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.ConfigureSwaggerGenOptions",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.ConfigureSwaggerGenOptions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "32AD58FECD85C12459ACC43F508B9305A051645E8B0FE26B611161A3C6060302",
+      "whitespaceSha256": "32AD58FECD85C12459ACC43F508B9305A051645E8B0FE26B611161A3C6060302",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.ConfigureSwaggerUIOptions",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.ConfigureSwaggerUIOptions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "356FA675D40FF37153C57906BE224D0CBA9ACEB7B6FF30BB935BC6C131562AE8",
+      "whitespaceSha256": "356FA675D40FF37153C57906BE224D0CBA9ACEB7B6FF30BB935BC6C131562AE8",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol.McpDocumentFilter",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol.McpDocumentFilter#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "6298189C3908749F5D6D15C2317191709A4426BD4C1E9989D2A6DD141F9FD552",
+      "whitespaceSha256": "6298189C3908749F5D6D15C2317191709A4426BD4C1E9989D2A6DD141F9FD552",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol.McpDocumentOptions",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol.McpDocumentOptions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "5586F965714911541ABD5AD007F528A51CD1088690385C87F6AB2BC4C036AD76",
+      "whitespaceSha256": "5586F965714911541ABD5AD007F528A51CD1088690385C87F6AB2BC4C036AD76",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol.SwaggerGenOptionsExtensions",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol.SwaggerGenOptionsExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "F7245C6DC82171792C0773CDF2F3AE4D109A9984C0397A006167B215EB9515D6",
+      "whitespaceSha256": "F7245C6DC82171792C0773CDF2F3AE4D109A9984C0397A006167B215EB9515D6",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore.ModelContextProtocol@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.OpenApiInfoOptions",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.OpenApiInfoOptions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "A1A27BB7A873F2D89E1BF29708FD1D971A06126DDA61D575855A2EAEA7CBF1C2",
+      "whitespaceSha256": "A1A27BB7A873F2D89E1BF29708FD1D971A06126DDA61D575855A2EAEA7CBF1C2",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.RestfulSwaggerOptions",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.RestfulSwaggerOptions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "164F1902370B654874A199B3DB80C938DABE4A6E9E50362BBFDFC3EA389840F1",
+      "whitespaceSha256": "164F1902370B654874A199B3DB80C938DABE4A6E9E50362BBFDFC3EA389840F1",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.ServiceCollectionExtensions",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.ServiceCollectionExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "DC7A9BB3E231F7F2381C97DD8C1CC538AC4DEB4E3621333A0DB27E1BFA7A89AE",
+      "whitespaceSha256": "DC7A9BB3E231F7F2381C97DD8C1CC538AC4DEB4E3621333A0DB27E1BFA7A89AE",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.ServiceCollectionExtensions.AddRestfulSwagger(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Codebelt.Extensions.Swashbuckle.AspNetCore.RestfulSwaggerOptions})",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.ServiceCollectionExtensions.AddRestfulSwagger(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Codebelt.Extensions.Swashbuckle.AspNetCore.RestfulSwaggerOptions})#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "50CEE6927DBA7D9897243AE768204C55AC2C4355EF20110346C6032B572ECD17",
+      "whitespaceSha256": "50CEE6927DBA7D9897243AE768204C55AC2C4355EF20110346C6032B572ECD17",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "05FFEE63DB93F7E2206A59AC2D54CEE3C07DE93A98ECE7373F1E6AE4883390CF",
+      "whitespaceSha256": "05FFEE63DB93F7E2206A59AC2D54CEE3C07DE93A98ECE7373F1E6AE4883390CF",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions.AddBasicAuthenticationSecurity(Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenOptions)",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions.AddBasicAuthenticationSecurity(Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenOptions)#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "BBDB5ED72BCCE465DA25B9C662F8FD97732AEAC58CC7304B0B26BA17B2088C06",
+      "whitespaceSha256": "BBDB5ED72BCCE465DA25B9C662F8FD97732AEAC58CC7304B0B26BA17B2088C06",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions.AddJwtBearerSecurity(Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenOptions)",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions.AddJwtBearerSecurity(Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenOptions)#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "1CAD88F73FD37F9CD39E212D952A3CDCAAE55FD4183F30D80F533A70FD3755F3",
+      "whitespaceSha256": "1CAD88F73FD37F9CD39E212D952A3CDCAAE55FD4183F30D80F533A70FD3755F3",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions.AddUserAgent(Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenOptions,System.Action{Codebelt.Extensions.Swashbuckle.AspNetCore.UserAgentDocumentOptions})",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions.AddUserAgent(Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenOptions,System.Action{Codebelt.Extensions.Swashbuckle.AspNetCore.UserAgentDocumentOptions})#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "4FF57BB3E574A6238DD3F29C9A543FA9E554644B582F7AD32DDB4F12963FB5C6",
+      "whitespaceSha256": "4FF57BB3E574A6238DD3F29C9A543FA9E554644B582F7AD32DDB4F12963FB5C6",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions.AddXApiKeySecurity(Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenOptions)",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.SwaggerGenOptionsExtensions.AddXApiKeySecurity(Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenOptions)#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "9DF7C3D9FED0E79D7147FABF6CBEBFE31CC00ACFFB9D36DCF79D13B13AC6192A",
+      "whitespaceSha256": "9DF7C3D9FED0E79D7147FABF6CBEBFE31CC00ACFFB9D36DCF79D13B13AC6192A",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.UserAgentDocumentFilter",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.UserAgentDocumentFilter#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "83D28E709E938D0B0D20E613A5192CC0323ADDB268AB54B30B61958085E99680",
+      "whitespaceSha256": "83D28E709E938D0B0D20E613A5192CC0323ADDB268AB54B30B61958085E99680",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.UserAgentDocumentOptions",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.UserAgentDocumentOptions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "470EE44023117F34DA767F756EB01A32807A1100A0F4666D6BC953733F6B5723",
+      "whitespaceSha256": "470EE44023117F34DA767F756EB01A32807A1100A0F4666D6BC953733F6B5723",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "5E494AD3749F57E486D005E3DC1473A2F11E31BBBB966D92194FB08A78C4DB6D",
+      "whitespaceSha256": "5E494AD3749F57E486D005E3DC1473A2F11E31BBBB966D92194FB08A78C4DB6D",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddByAssembly(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.Reflection.Assembly)",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddByAssembly(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.Reflection.Assembly)#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "7241D5BBDC8764B07A936BDD5676FC00D47EBCA26F08E68A327E0CBF0B17B796",
+      "whitespaceSha256": "7241D5BBDC8764B07A936BDD5676FC00D47EBCA26F08E68A327E0CBF0B17B796",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddByFilename(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.String)",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddByFilename(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.String)#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "E1B7DBC60D7A05AD5D75E3675F874B077EF2B71DEB1F654733761BDE52E66AD4",
+      "whitespaceSha256": "E1B7DBC60D7A05AD5D75E3675F874B077EF2B71DEB1F654733761BDE52E66AD4",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddByType(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.Type)",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddByType(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.Type)#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "F79C4EDCF0C1F8D02CEB5ECA3CDD8B555EC94C4C526E33E0A2169BF931E8CD81",
+      "whitespaceSha256": "F79C4EDCF0C1F8D02CEB5ECA3CDD8B555EC94C4C526E33E0A2169BF931E8CD81",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddByType``1(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument})",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddByType``1(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument})#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "1AED6967E27092950F8137A1A9910B548068BE43B088F3C7D4847B02F7035F2B",
+      "whitespaceSha256": "1AED6967E27092950F8137A1A9910B548068BE43B088F3C7D4847B02F7035F2B",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddFromBaseDirectory(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.Type)",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddFromBaseDirectory(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.Type)#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "A5C0A8D59079147832ED202FD9C047EA711F73ECD783722A8C885DAA661D1B14",
+      "whitespaceSha256": "A5C0A8D59079147832ED202FD9C047EA711F73ECD783722A8C885DAA661D1B14",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddFromBaseDirectory``1(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument})",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddFromBaseDirectory``1(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument})#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "E9191759DAF5CEDF875A6E0DA4B18D7DB6F821AD916F5FEA31B87F19D83579B3",
+      "whitespaceSha256": "E9191759DAF5CEDF875A6E0DA4B18D7DB6F821AD916F5FEA31B87F19D83579B3",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddFromReferencePacks(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.Type)",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddFromReferencePacks(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument},System.Type)#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "96060A6971648C344D66EC9766C5FB76E47AA73A059A377766C7E993C05BD4A7",
+      "whitespaceSha256": "96060A6971648C344D66EC9766C5FB76E47AA73A059A377766C7E993C05BD4A7",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddFromReferencePacks``1(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument})",
+      "exampleId": "Codebelt.Extensions.Swashbuckle.AspNetCore.XPathDocumentExtensions.AddFromReferencePacks``1(System.Collections.Generic.IList{System.Xml.XPath.XPathDocument})#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "65EC0E8048561CF168838B71D867CD2F781D9D27B0A79039CF8BC2A5EBDF003C",
+      "whitespaceSha256": "65EC0E8048561CF168838B71D867CD2F781D9D27B0A79039CF8BC2A5EBDF003C",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Swashbuckle.AspNetCore@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    }
+  ]
+}

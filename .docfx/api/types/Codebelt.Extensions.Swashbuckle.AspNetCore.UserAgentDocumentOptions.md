@@ -3,49 +3,57 @@ uid: Codebelt.Extensions.Swashbuckle.AspNetCore.UserAgentDocumentOptions
 example:
 - *content
 ---
-
-Control the documentation of user-agent header in the OpenAPI specification. This example demonstrates the full setup workflow: you call `AddSwaggerGen` with a setup action, then call `AddUserAgent` with a configuration action, and within that action you configure the `UserAgentDocumentOptions` to control whether the header is required and what description appears in the API documentation. The configured options are then applied globally to all endpoints in the generated OpenAPI specification:
+Use `UserAgentDocumentOptions` to control how the `User-Agent` header is documented. By default the header is optional and has a general description and example. The example makes it required and replaces both texts.
 
 ```csharp
 using System;
+using System.Linq;
+using System.Net.Http;
+using System.Text.Json.Nodes;
+using System.Threading.Tasks;
 using Codebelt.Extensions.Swashbuckle.AspNetCore;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
-namespace MySwaggerExample;
+namespace Examples;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main()
     {
-        var builder = WebApplication.CreateBuilder(args);
-
-        builder.Services.AddControllers();
+        var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
+        builder.Logging.ClearProviders();
         builder.Services.AddEndpointsApiExplorer();
-
-        builder.Services.AddSwaggerGen(options =>
+        builder.Services.AddSwaggerGen(options => options.AddUserAgent((UserAgentDocumentOptions userAgent) =>
         {
-            // Configure user-agent header documentation using UserAgentDocumentOptions
-            options.AddUserAgent(userAgentOptionsParam =>
-            {
-                // Cast to UserAgentDocumentOptions to demonstrate type usage
-                UserAgentDocumentOptions userAgentOptions = userAgentOptionsParam;
+            userAgent.Required = true;
+            userAgent.Description = "Name and version of the client application";
+            userAgent.Example = "InventoryApp/2.1";
+        }));
 
-                userAgentOptions.Required = true;
-                userAgentOptions.Description = "Client application identifier";
-            });
-        });
+        await using var app = builder.Build();
+        app.MapGet("/products", () => "Keyboard");
+        app.UseSwagger();
 
-        var app = builder.Build();
+        await app.StartAsync();
+        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        var document = JsonNode.Parse(await client.GetStringAsync("/swagger/v1/swagger.json"));
+        var userAgent = document["components"]["parameters"]["User-Agent"];
+        Console.WriteLine($"{userAgent["name"]} ({userAgent["in"]}): {userAgent["description"]}");
+        Console.WriteLine($"Required: {userAgent["required"]?.GetValue<bool>() ?? false}");
+        Console.WriteLine($"Example: {userAgent["example"]}");
+        await app.StopAsync();
 
-        if (string.Equals(app.Environment.EnvironmentName, "Development", StringComparison.OrdinalIgnoreCase))
-        {
-            app.UseSwagger();
-            app.UseSwaggerUI();
-        }
-
-        app.MapControllers();
-        app.Run();
+        // User-Agent (header): Name and version of the client application
+        // Required: True
+        // Example: InventoryApp/2.1
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="c5000fd14640948de4d8f4c5"><a href="~/run-actions/c5000fd14640948de4d8f4c5/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/c5000fd14640948de4d8f4c5/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->
