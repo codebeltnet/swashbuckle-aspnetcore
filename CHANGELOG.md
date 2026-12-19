@@ -7,6 +7,10 @@ For more details, please refer to `PackageReleaseNotes.txt` on a per assembly ba
 > [!NOTE]
 > Changelog entries prior to version 8.4.0 was migrated from previous versions of Codebelt.Extensions.Swashbuckle.AspNetCore.
 
+## [11.0.1] - 2026-12-19
+
+This is a service update that focuses on package dependencies.
+
 ## [11.0.0] - 2026-11-12
 
 This is a major release that replaces .NET 9 with .NET 11 while retaining .NET 10, and updates dependencies and repository tooling.
